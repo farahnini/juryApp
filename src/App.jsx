@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Flag, Trophy, Users, Download, RotateCcw, ChevronLeft, ChevronRight, 
@@ -96,6 +96,8 @@ export default function SistemPemarkahan() {
   const [showConfirmSubmit, setShowConfirmSubmit] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [dihantarRankingOpen, setDihantarRankingOpen] = useState(true);
+  const [exportNotice, setExportNotice] = useState('');
+  const exportTimerRef = useRef(null);
 
   // Helper: calculate total score for a peserta
   function kiraJumlah(obj) {
@@ -196,6 +198,9 @@ export default function SistemPemarkahan() {
 
   // Admin: download CSV of all marks
   function muatTurunCSV() {
+  setExportNotice && setExportNotice('Muat turun semua markah...');
+  if (exportTimerRef && exportTimerRef.current) clearTimeout(exportTimerRef.current);
+  exportTimerRef.current = setTimeout(() => setExportNotice(''), 2500);
     const rows = [];
     const headers = ['Juri', 'Peserta ID', 'Nama Peserta', ...KRITERIA.map(k => k.label), 'Jumlah'];
     rows.push(headers.join(','));
@@ -219,6 +224,9 @@ export default function SistemPemarkahan() {
 
   // Admin: download overall ranking CSV (average scores per peserta)
   function muatTurunRankingKeseluruhan() {
+  setExportNotice && setExportNotice('Muat turun ranking keseluruhan...');
+  if (exportTimerRef && exportTimerRef.current) clearTimeout(exportTimerRef.current);
+  exportTimerRef.current = setTimeout(() => setExportNotice(''), 2500);
     const rows = [];
     const headers = ['Rank','Peserta ID','Nama','Blok','Skor Rata-rata'];
     rows.push(headers.join(','));
@@ -237,6 +245,9 @@ export default function SistemPemarkahan() {
 
   // Admin: download rankings per jury (each juri's average ranking)
   function muatTurunRankingByJuri() {
+  setExportNotice && setExportNotice('Muat turun ranking mengikut juri...');
+  if (exportTimerRef && exportTimerRef.current) clearTimeout(exportTimerRef.current);
+  exportTimerRef.current = setTimeout(() => setExportNotice(''), 2500);
     const rows = [];
     const headers = ['Juri','Peserta ID','Nama','Skor (Rata-rata oleh Juri)'];
     rows.push(headers.join(','));
@@ -256,7 +267,31 @@ export default function SistemPemarkahan() {
 
   // Admin: open reset confirmation modal
   function resetSemua() {
-    setShowResetConfirm(true);
+    try {
+      setShowResetConfirm(true);
+      // transient notice so user sees click registered
+      if (typeof setExportNotice === 'function') {
+        setExportNotice('Sahkan reset — buka modal...');
+        setTimeout(() => setExportNotice(''), 1800);
+      }
+      // Fallback: if modal not present after a short delay, use native confirm
+      setTimeout(() => {
+        try {
+          const modalPresent = !!document.querySelector('.reset-modal-shim');
+          if (!modalPresent) {
+            // eslint-disable-next-line no-alert
+            const ok = window.confirm('Reset semua markah tempatan dan di cloud? Tindakan ini tidak boleh dibatalkan.');
+            if (ok) resetSemuaConfirmed();
+          }
+        } catch (e) {
+          // ignore DOM access errors
+        }
+      }, 220);
+    } catch (e) {
+      // fallback: plain alert
+      // eslint-disable-next-line no-alert
+      alert('Tidak dapat buka modal reset — cuba lagi.');
+    }
   }
 
   // Admin: actually reset all local and cloud data (called after confirmation)
@@ -1004,34 +1039,20 @@ export default function SistemPemarkahan() {
           </>
         )}
 
-        {/* Global Reset modal */}
+        {/* Global Reset modal (inlined) */}
         {showResetConfirm && (
-          <ResetModal
-            open={showResetConfirm}
-            onCancel={() => setShowResetConfirm(false)}
-            onConfirm={resetSemuaConfirmed}
-          />
+          <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 reset-modal-shim">
+            <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-lg">
+              <h3 className="text-lg font-bold mb-2">Sahkan Reset Semua</h3>
+              <p className="text-sm text-gray-700 mb-4">Ini akan memadam semua markah tempatan dan di cloud. Tindakan ini tidak boleh dibatalkan.</p>
+              <div className="flex justify-end gap-3">
+                <button onClick={() => setShowResetConfirm(false)} className="px-4 py-2 rounded-lg border">Batal</button>
+                <button onClick={resetSemuaConfirmed} className="px-4 py-2 bg-red-600 text-white rounded-lg">Reset Sekarang</button>
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </div>
-  );
-}
-
-// Global Reset modal rendered outside specific panels so Admin button works
-function ResetModal({ open, onCancel, onConfirm }) {
-  if (!open) return null;
-  return (
-    <AnimatePresence>
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/40 flex items-center justify-center">
-        <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }} className="bg-white rounded-lg p-6 max-w-md w-full shadow-lg">
-          <h3 className="text-lg font-bold mb-2">Sahkan Reset Semua</h3>
-          <p className="text-sm text-gray-700 mb-4">Ini akan memadam semua markah tempatan dan di cloud. Tindakan ini tidak boleh dibatalkan.</p>
-          <div className="flex justify-end gap-3">
-            <button onClick={onCancel} className="px-4 py-2 rounded-lg border">Batal</button>
-            <button onClick={onConfirm} className="px-4 py-2 bg-red-600 text-white rounded-lg">Reset Sekarang</button>
-          </div>
-        </motion.div>
-      </motion.div>
-    </AnimatePresence>
   );
 }

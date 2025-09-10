@@ -9,164 +9,81 @@ Sistem pemarkahan digital yang direka khas untuk pertandingan pakaian bertemakan
 - **Animasi Smooth**: Peralihan yang lancar menggunakan Framer Motion
 - **Responsive Design**: Berfungsi dengan baik di desktop dan mobile
 - **Icons Cantik**: Menggunakan Lucide React icons untuk visual yang menarik
+````markdown
+# 🇲🇾 Sistem Pemarkahan Pakaian Merdeka 2025
 
-### 👥 Sistem Peranan
-- **Admin Panel**: 
-  - Login dengan username (`admin`) dan password (`merdeka2025`)
-  - Muat turun semua keputusan dalam format CSV/JSON
-  - Reset semua markah dari semua juri
-  - Lihat ranking gabungan (purata semua juri)
-  - Dashboard dengan statistik lengkap
+Ringkasan singkat: aplikasi React untuk juri menilai peserta pertandingan berpakaian patriotik. UI responsif, animasi halus dan eksport CSV tersedia.
 
-- **Panel Juri**:
-  - Login hanya dengan nama (tanpa password)
-  - Antara muka pemarkahan yang intuitif dengan slider dan input
-  - Progress bar untuk menjejak kemajuan
-  - Navigasi mudah antara peserta
-  - Lihat ranking sebelum menghantar
+## Quick start
 
-### 📊 Sistem Pemarkahan
-- **4 Kriteria Penilaian**:
-  1. **Kreativiti & Keaslian** (50%)
-  2. **Kesesuaian Tema Merdeka** (20%)
-  3. **Persembahan & Gaya** (20%)
-  4. **Kekemasan & Kemasan** (10%)
+1. Pasang dependencies dan jalankan dev server:
 
-- **13 Peserta** dari pelbagai blok
-- Markah disimpan mengikut juri
-- Pengiraan automatik dengan pemberat
-- Ranking real-time
-
-## 🚀 Cara Menggunakan
-
-### Persediaan
-```bash
-# Install dependencies
+```powershell
 npm install
-
-# Jalankan development server
 npm run dev
+```
 
-# Build untuk production
+2. Build untuk production:
+
+```powershell
 npm run build
 ```
 
-### Login
-1. **Admin**: 
-   - Username: `admin`
-   - Password: `merdeka2025`
+Catatan penting: jika `src/firebase.js` tiada (dihapus), aplikasi masih boleh berfungsi menggunakan localStorage — tetapi penyimpanan ke cloud / real-time tidak akan berfungsi. Jika anda perlukan cloud, buat semula `src/firebase.js` yang menginisialisasi Firebase dan mengeksport `app`, `saveJuryMark`, `getAllJuryMarks`.
 
-2. **Juri**: 
-   - Masukkan nama sahaja (tanpa password)
+## Cara penggunaan (ringkas)
 
-### Pemarkahan (Juri)
-1. Login sebagai juri dengan nama anda
-2. Beri markah untuk setiap kriteria (0-100)
-3. Gunakan slider atau input number
-4. Navigate menggunakan butang "Sebelum/Seterusnya"
-5. Lihat ranking akhir sebelum menghantar
-6. Klik "Hantar Markah" untuk menyelesaikan
+- Admin: login dengan username `admin` dan password `merdeka2025`.
+- Juri: masukkan nama sahaja dan mula menilai.
+- Lengkapkan markah untuk semua peserta (progress bar akan jadi 100%).
+- Tekan "Hantar Markah" → muncul modal pengesahan → pilih "Hantar Sekarang".
+- Selepas hantar, anda akan terus dibawa ke skrin "Markah Berjaya Dihantar!" bersama konfetti dan di bawahnya terus dipaparkan Ranking Gabungan (boleh buka/tutup).
 
-### Pengurusan (Admin)
-1. Login sebagai admin
-2. Lihat dashboard dengan statistik
-3. Muat turun keputusan dalam format CSV/JSON
-4. Reset semua markah jika diperlukan
-5. Lihat ranking gabungan semua juri
+## Perilaku Submit & Reset
 
-## 🛠 Teknologi
+- Submit: setelah mengesahkan hantar, markah akan ditandakan sebagai dikirim (disabled untuk edit) dan anda melihat skrin konfirmasi + ranking gabungan segera — tiada butang "Lihat Ranking" tambahan.
+- Reset: butang "Reset Semua" di panel admin membuka modal pengesahan yang lebih mesra; hanya selepas anda pilih "Reset Sekarang" data tempatan (dan percubaan padam di Firestore) akan berlaku.
 
-- **React 18** - Frontend framework
-- **Vite** - Build tool yang pantas
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Animation library
-- **Lucide React** - Beautiful icons
+## Admin features
 
-## 📱 Features Enhanced
+- Muat turun semua markah (CSV)
+- Muat turun ranking gabungan (CSV)
+- Muat turun ranking mengikut juri (CSV)
+- Reset semua markah (modal pengesahan)
 
-### Improved UX
-- **Visual Feedback**: Slider dengan gradient warna, badge status
-- **Progress Tracking**: Bar kemajuan dan status completion
-- **Better Navigation**: Dropdown selector, keyboard shortcuts
-- **Responsive Cards**: Layout yang adaptive untuk semua skrin
+## Struktur data ringkas
 
-### Malaysian Theme
-- **Flag Colors**: Merah, biru, kuning sebagai warna utama
-- **Patriotic Elements**: Crown, trophy, flag icons
-- **Cultural Touch**: Bahasa Malaysia interface
-- **Professional Look**: Clean, modern design dengan tema Malaysia
-
-### Data Management
-- **Export Options**: CSV dan JSON format
-- **Backup Friendly**: Data structure yang mudah di-backup
-- **Reset Function**: Dengan confirmation dialog
-- **Real-time Updates**: Markah dikemas kini secara real-time
-
-## 📄 Struktur Data
+Markah disimpan per juri seperti berikut:
 
 ```javascript
-// Format data markah
+// contoh
 markah = {
-  "Nama Juri 1": {
-    pesertaId: {
-      kreativiti: 85,
-      tema: 90,
-      gaya: 75,
-      kemasan: 80
-    }
-  },
-  "Nama Juri 2": { ... }
+  "Cikgu Ahmad": {
+    1: { kreativiti: 85, tema: 90, gaya: 75, kemasan: 80 },
+    2: { ... }
+  }
 }
 ```
 
-## 🎯 Cara Deployment
+## Customize
 
-1. Build project: `npm run build`
-2. Upload folder `dist` ke web server
-3. Pastikan server support SPA routing
-4. Access melalui web browser
+- Tukar peserta: edit `PESERTA` di `src/App.jsx`.
+- Tukar kriteria & berat: edit `KRITERIA` di `src/App.jsx`.
+- Tukar kata laluan admin: edit `ADMIN` object di `src/App.jsx`.
 
-## 🔧 Customization
+## Troubleshooting
 
-### Tukar Peserta
-Edit array `PESERTA` dalam `src/App.jsx`:
-```javascript
-const PESERTA = [
-  { id: 1, blok: 'Nama Blok', nama: 'Nama Peserta', status: 'Belum dinilai' },
-  // tambah peserta lain...
-];
-```
+- Dev server gagal jalan (exit code 1): buka terminal, lihat output `npm run dev` (console) — biasanya disebabkan oleh sintaks/failed import; jalankan `npx kill-port 3000` dan ulang `npm run dev`.
+- Jika anda padam `src/firebase.js` dan mahu cloud, saya boleh bantu buatkan `src/firebase.js` minimal. Tanpa fail ini, semua penyimpanan akan ke `localStorage` sahaja.
 
-### Tukar Kriteria
-Edit array `KRITERIA` untuk mengubah kriteria penilaian:
-```javascript
-const KRITERIA = [
-  { 
-    key: 'kriteria1', 
-    label: 'Nama Kriteria', 
-    berat: 0.25, 
-    icon: Icon,
-    description: 'Penerangan kriteria'
-  },
-  // tambah kriteria lain...
-];
-```
+## Nota keselamatan & operasi
 
-### Tukar Login Admin
-Edit object `ADMIN`:
-```javascript
-const ADMIN = { nama: 'admin', katalaluan: 'password_baru' };
-```
-
-## 🎨 Color Scheme
-
-- **Primary Red**: `#CC0000` (Merah Malaysia)
-- **Primary Blue**: `#010066` (Biru Malaysia)  
-- **Accent Yellow**: `#FFD700` (Kuning Malaysia)
-- **Clean White**: `#FFFFFF`
+- Pastikan anda tidak berkongsi kredensial produksi. Admin password sekarang hanya untuk demo.
+- Reset memang memadam data — gunakan dengan berhati-hati.
 
 ---
 
-**Dibuat dengan ❤️ untuk Malaysia** 🇲🇾
+Dibuat dengan ❤️ untuk Malaysia 🇲🇾
 
-*Selamat Hari Merdeka! 🎉*
+````
+- **Progress Tracking**: Bar kemajuan dan status completion
