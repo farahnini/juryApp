@@ -667,7 +667,7 @@ export default function SistemPemarkahan() {
                         <div className="flex justify-between items-center mb-3">
                           <h4 className="font-semibold text-lg">{juri}</h4>
                           <div className="text-right">
-                            <div className="text-sm text-gray-600">Kemajuan</div>
+                            <div className="text-sm text-gray-600">Progress</div>
                             <div className="font-bold text-blue-600">{Math.round((completed/PESERTA.length)*100)}%</div>
                           </div>
                         </div>
@@ -761,7 +761,7 @@ export default function SistemPemarkahan() {
             </div>
             <div className="text-right">
               <div className="text-2xl font-bold text-blue-600">{Math.round(progress)}%</div>
-              <div className="text-sm text-gray-500">Kemajuan</div>
+              <div className="text-sm text-gray-500">Progress</div>
             </div>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-3">
@@ -783,7 +783,7 @@ export default function SistemPemarkahan() {
                 <li>Markah akan <b>disimpan automatik</b> setiap kali anda ubah.</li>
                 <li>Pastikan semua peserta dinilai sebelum tekan <b>Hantar Markah</b>.</li>
                 <li>Boleh klik nama peserta di ranking untuk terus ke pemarkahan mereka.</li>
-                <li>Progress bar di atas menunjukkan kemajuan anda.</li>
+                <li>Progress bar di atas menunjukkan progress anda.</li>
               </ol>
               <div className="mt-4 text-xs text-blue-900 bg-blue-100 rounded px-3 py-2">
                 💡 <b>Tip:</b> Anda boleh kemaskini markah bila-bila masa sebelum hantar.
@@ -927,7 +927,7 @@ export default function SistemPemarkahan() {
               </div>
               <div className="text-center p-4 bg-blue-50 rounded-lg">
                 <div className="text-2xl font-bold text-blue-600">{Math.round(progress)}%</div>
-                <div className="text-sm text-gray-600">Kemajuan</div>
+                <div className="text-sm text-gray-600">Progress</div>
               </div>
               <div className="text-center p-4 bg-yellow-50 rounded-lg">
                 <div className="text-2xl font-bold text-yellow-600">
