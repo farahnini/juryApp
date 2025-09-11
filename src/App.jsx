@@ -103,6 +103,22 @@ export default function SistemPemarkahan() {
   const [contentAtBottom, setContentAtBottom] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Robust scroll-to-top helper: prefer the main app container if present (mobile sheet layouts), fallback to window
+  function scrollToTop() {
+    try {
+      const appMain = document.querySelector('.app-main');
+      if (appMain && typeof appMain.scrollTo === 'function') {
+        appMain.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+    } catch (e) {}
+    try {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {
+      try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+    }
+  }
+
   // Helper: calculate total score for a peserta
   function kiraJumlah(obj) {
     if (!obj) return null;
@@ -868,7 +884,7 @@ export default function SistemPemarkahan() {
                   disabled={indeks === 0} 
                   onClick={() => {
                     setIndeks(i => Math.max(0, i-1));
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollToTop();
                   }}
                   className="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-600"
                 >
@@ -879,7 +895,7 @@ export default function SistemPemarkahan() {
                   value={indeks} 
                   onChange={e => {
                     setIndeks(Number(e.target.value));
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollToTop();
                   }}
                   className="px-4 py-3 border-2 border-gray-300 rounded-lg font-medium focus:border-blue-500 outline-none"
                 >
@@ -892,7 +908,7 @@ export default function SistemPemarkahan() {
                   <button 
                     onClick={() => {
                       setIndeks(i => Math.min(PESERTA.length-1, i+1));
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      scrollToTop();
                     }}
                       className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
                     >
@@ -945,7 +961,7 @@ export default function SistemPemarkahan() {
                   onClick={() => {
                     setIndeks(PESERTA.findIndex(p => p.id === r.id));
                     setPapar('pemarkahan');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    scrollToTop();
                   }}
                   className={`flex justify-between items-center p-4 rounded-lg border-2 cursor-pointer hover:shadow-lg transition-all ${
                     r.skor !== null ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
