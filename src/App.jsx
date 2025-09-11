@@ -464,19 +464,19 @@ export default function SistemPemarkahan() {
   );
 
   const Navbar = () => (
-    <div className="bg-gradient-to-r from-red-600 via-blue-900 to-red-600 text-white p-4 shadow-xl">
+    <div className="bg-slate-800 text-white/95 p-4 shadow">
       <div className="max-w-6xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Flag size={24} />
           <div>
-            <h1 className="text-xl font-bold">Sistem Pemarkahan Merdeka 2025</h1>
-            <p className="text-white/90 text-sm">Pertandingan Pakaian Patriotik</p>
+            <h1 className="text-xl font-bold text-white/95">Sistem Pemarkahan Merdeka 2025</h1>
+            <p className="text-white/70 text-sm">Pertandingan Pakaian Patriotik</p>
           </div>
         </div>
         <div className="flex items-center gap-2 relative">
           <button
             onClick={() => setMenuOpen(s => !s)}
-            className="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm flex items-center gap-2"
+            className="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm flex items-center gap-2 text-white/90"
             aria-haspopup="true"
             aria-expanded={menuOpen}
           >
@@ -866,7 +866,10 @@ export default function SistemPemarkahan() {
               <div className="flex justify-between items-center mt-8 pt-6 border-t">
                 <button 
                   disabled={indeks === 0} 
-                  onClick={() => setIndeks(i => Math.max(0, i-1))} 
+                  onClick={() => {
+                    setIndeks(i => Math.max(0, i-1));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className="bg-gray-500 text-white px-6 py-3 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-600"
                 >
                   ← Sebelum
@@ -874,7 +877,10 @@ export default function SistemPemarkahan() {
 
                 <select 
                   value={indeks} 
-                  onChange={e => setIndeks(Number(e.target.value))} 
+                  onChange={e => {
+                    setIndeks(Number(e.target.value));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className="px-4 py-3 border-2 border-gray-300 rounded-lg font-medium focus:border-blue-500 outline-none"
                 >
                   {PESERTA.map((p, idx) => (
@@ -884,11 +890,14 @@ export default function SistemPemarkahan() {
 
                 {indeks < PESERTA.length - 1 ? (
                   <button 
-                    onClick={() => setIndeks(i => Math.min(PESERTA.length-1, i+1))} 
-                    className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
-                  >
-                    Seterusnya →
-                  </button>
+                    onClick={() => {
+                      setIndeks(i => Math.min(PESERTA.length-1, i+1));
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                      className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700"
+                    >
+                      Seterusnya →
+                    </button>
                 ) : (
                   <button 
                     onClick={() => setPapar('ranking')} 
@@ -936,6 +945,7 @@ export default function SistemPemarkahan() {
                   onClick={() => {
                     setIndeks(PESERTA.findIndex(p => p.id === r.id));
                     setPapar('pemarkahan');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   className={`flex justify-between items-center p-4 rounded-lg border-2 cursor-pointer hover:shadow-lg transition-all ${
                     r.skor !== null ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
