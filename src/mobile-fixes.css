@@ -1,0 +1,330 @@
+/* Mobile-friendly container and fixes for the app */
+:root{
+  --app-padding: 1rem;
+}
+
+.app-container{
+  margin: 0 auto;
+  padding: var(--app-padding);
+  max-width: 1100px;
+}
+
+/* Larger touch targets */
+button, .btn, .primary {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+}
+
+/* Default smaller font for dense UI on desktop */
+body {
+  font-size: 14px;
+}
+
+@media (max-width: 640px){
+  body{ font-size: 15px; }
+
+  /* Make primary buttons full width on small screens */
+  button, .btn, .primary {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Stack multi-column layout into single column */
+  .columns, .grid-2, .sidebar, .two-col {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  /* Modals: slide up sheet style */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.54);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    z-index: 60;
+  }
+  .modal .sheet {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    max-height: 92vh;
+    overflow: auto;
+    padding: 1rem;
+    background: #fff;
+  }
+
+  /* Tables -> stacked cards */
+  table.responsive thead { display: none; }
+  table.responsive tbody, table.responsive tr, table.responsive td {
+    display: block;
+    width: 100%;
+  }
+  table.responsive tr {
+    margin-bottom: 0.8rem;
+    border: 1px solid #eee;
+    padding: 0.6rem;
+    border-radius: 8px;
+  }
+  table.responsive td {
+    padding: 0.4rem 0.6rem;
+  }
+  table.responsive td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    display: inline-block;
+    width: 40%;
+  }
+
+  /* Inputs slightly larger */
+  input, textarea, select { padding: 0.6rem; font-size: 1rem; }
+}
+
+/* Navbar bottom support: when body has .navbar-bottom-active, move navbar to bottom visually */
+@media (max-width: 640px){
+  body.navbar-bottom-active .bg-gradient-to-r { position: fixed; left: 0; right: 0; bottom: 0; top: auto; border-radius: 0; z-index: 60; }
+  /* push main content above the fixed navbar */
+  body.navbar-bottom-active .app-main { padding-bottom: 80px; }
+
+  /* content flip: when enabled, show components bottom-up */
+  body.content-bottom-active .app-main.mobile-flip { display: flex; flex-direction: column-reverse; }
+  body.content-bottom-active .app-main.mobile-flip > * { width: 100%; }
+}
+
+/* Make navbar toggles visible on small screens and style bottom navbar */
+@media (max-width: 640px){
+  .bg-gradient-to-r { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .hidden.sm\:flex { display: flex !important; }
+
+  /* floating bottom bar feel */
+  body.navbar-bottom-active .bg-gradient-to-r { box-shadow: 0 -6px 20px rgba(0,0,0,0.12); border-top-left-radius: 12px; border-top-right-radius: 12px; }
+  body.navbar-bottom-active .max-w-6xl { padding-left: 0.5rem; padding-right: 0.5rem; }
+
+  /* Stack the number, slider and status as separate rows with spacing */
+  .flex.flex-col.sm\:flex-row.items-center.gap-3 {
+    gap: 0.6rem;
+  }
+  .flex.flex-col.sm\:flex-row.items-center.gap-3 input[type="range"] { margin-top: 0.5rem; }
+}
+
+/* Force scoring controls to stack on small screens (number, slider, status each their own row) */
+@media (max-width: 640px) {
+  /* Target scoring card controls: relies on markup: .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 */
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.6rem !important;
+  }
+
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 input[type="number"] {
+    width: 100% !important;
+    max-width: none !important;
+    text-align: center;
+  }
+
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 input[type="range"] {
+    width: 100% !important;
+    margin-top: 0 !important;
+  }
+
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 > span {
+    display: inline-block !important;
+    align-self: flex-start !important;
+    margin-top: 0.2rem !important;
+  }
+
+  /* Navigation (Prev / Select / Next) stack and become full-width buttons */
+  .flex.justify-between.items-center.mt-8.pt-6.border-t {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.6rem;
+  }
+
+  .flex.justify-between.items-center.mt-8.pt-6.border-t button,
+  .flex.justify-between.items-center.mt-8.pt-6.border-t select {
+    width: 100% !important;
+  }
+
+  /* Make the dropdown centered and visually distinct */
+  .flex.justify-between.items-center.mt-8.pt-6.border-t select {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Strong rules for narrow phones (iPhone 12/13 widths). Forces vertical stacking and full-width controls. */
+@media (max-width: 430px) {
+  /* Stack scoring controls (most specific selectors to override utility classes) */
+  .bg-white.rounded-xl.shadow-lg.p-6 .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4,
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.5rem !important;
+  }
+
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 input[type="number"],
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 input[type="range"],
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 > span {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: block !important;
+  }
+
+  /* Make the status badge align left and not overlap */
+  .bg-gray-50.rounded-lg.p-6 > .flex.items-center.gap-4 > span {
+    align-self: flex-start !important;
+    margin-top: 0.25rem !important;
+  }
+
+  /* Navigation buttons stack full-width */
+  .flex.justify-between.items-center.mt-8.pt-6.border-t {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .flex.justify-between.items-center.mt-8.pt-6.border-t button,
+  .flex.justify-between.items-center.mt-8.pt-6.border-t select {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Slightly increase spacing for touch targets */
+  .bg-gray-50.rounded-lg.p-6 input[type="number"],
+  .bg-gray-50.rounded-lg.p-6 input[type="range"] {
+    padding: 0.7rem !important;
+  }
+
+  /* Navbar compact floating pill appearance on narrow phones */
+  .bg-gradient-to-r { transition: all 220ms ease; }
+  .max-w-6xl { align-items: center; }
+  /* Hide the small subtitle to save space */
+  .max-w-6xl h1 { font-size: 16px; margin: 0; }
+  .max-w-6xl p { display: none; }
+
+  /* Slightly reduce button size and padding for mobile touch */
+  .max-w-6xl .flex.items-center.gap-4 > button {
+    padding: 6px 8px; font-size: 13px; border-radius: 10px;
+  }
+
+  /* When navbar is pinned to bottom, make it a floating pill with safe-area support */
+  body.navbar-bottom-active .bg-gradient-to-r {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    top: auto;
+    border-radius: 14px;
+    padding: 8px 12px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: linear-gradient(90deg, rgba(220,38,38,0.96), rgba(15,23,42,0.92));
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    z-index: 80;
+    display: block;
+  }
+  /* Respect notch / home indicator */
+  body.navbar-bottom-active .bg-gradient-to-r { padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 8px); }
+}
+
+/* Mobile nav select styling */
+.mobile-nav-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #ffffff22;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: none;
+}
+.mobile-nav-select:focus { outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,0.08); }
+
+/* ---------- Additional narrow-phone polish (override earlier rules) ---------- */
+@media (max-width: 430px) {
+  /* Soften the header gradient on small screens to reduce visual noise */
+  .bg-gradient-to-r {
+    background: linear-gradient(90deg, rgba(34,197,94,0.08), rgba(2,6,23,0.06)) !important;
+    color: #fff !important;
+  }
+
+  /* Tidy container inside the gradient: align items and reduce vertical clutter */
+  .bg-gradient-to-r .max-w-6xl {
+    padding: 6px 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  /* Make the title compact; hide the subtitle to free up space */
+  .bg-gradient-to-r .max-w-6xl h1 { font-size: 15px !important; line-height: 1.1 !important; margin: 0 !important; }
+  .bg-gradient-to-r .max-w-6xl p { display: none !important; }
+
+  /* Compact action buttons: subtle translucent pills with border */
+  .bg-gradient-to-r .flex.items-center.gap-4 {
+    gap: 6px !important;
+  }
+  .bg-gradient-to-r .flex.items-center.gap-4 > button {
+    background: rgba(255,255,255,0.04) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.06) !important;
+    padding: 6px 8px !important;
+    font-size: 13px !important;
+    height: 36px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Ensure SVG icons inside buttons stay compact */
+  .bg-gradient-to-r .flex.items-center.gap-4 > button svg { width: 18px !important; height: 18px !important; }
+
+  /* Make the mobile dropdown look native and clear */
+  .mobile-nav-select {
+    background: rgba(255,255,255,0.06) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,0.08) !important;
+    padding: 8px 10px !important;
+    font-size: 14px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+  }
+
+  /* If navbar is pinned to bottom, use a calm translucent pill instead of a saturated red */
+  body.navbar-bottom-active .bg-gradient-to-r {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    top: auto !important;
+    border-radius: 14px !important;
+    padding: 8px 12px !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    background: rgba(255,255,255,0.04) !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.16) !important;
+    z-index: 80 !important;
+    border: 1px solid rgba(255,255,255,0.04) !important;
+  }
+
+  /* Modal sheet slight polish: softer border and smoother entrance */
+  .modal { transition: opacity 180ms ease, transform 220ms ease !important; }
+  .modal .sheet {
+    border: 1px solid rgba(0,0,0,0.06) !important;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.28) !important;
+    background: rgba(255,255,255,0.98) !important;
+  }
+
+  /* Slightly reduce the card contrast so controls feel lighter */
+  .bg-gray-50.rounded-lg.p-6 { background: rgba(255,255,255,0.96) !important; }
+
+  /* Increase spacing for touch targets inside scoring card */
+  .bg-gray-50.rounded-lg.p-6 input[type="number"],
+  .bg-gray-50.rounded-lg.p-6 input[type="range"] {
+    padding: 0.6rem !important;
+    height: 40px !important;
+  }
+}
+

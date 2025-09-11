@@ -98,6 +98,10 @@ export default function SistemPemarkahan() {
   const [dihantarRankingOpen, setDihantarRankingOpen] = useState(true);
   const [exportNotice, setExportNotice] = useState('');
   const exportTimerRef = useRef(null);
+  // UI helpers for mobile positioning
+  const [navbarAtBottom, setNavbarAtBottom] = useState(false);
+  const [contentAtBottom, setContentAtBottom] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Helper: calculate total score for a peserta
   function kiraJumlah(obj) {
@@ -176,6 +180,21 @@ export default function SistemPemarkahan() {
       if (unsubscribe) unsubscribe();
     };
   }, [peranan]);
+
+  // Apply body classes when mobile position toggles change so CSS can adapt globally
+  useEffect(() => {
+    try {
+      if (navbarAtBottom) document.body.classList.add('navbar-bottom-active');
+      else document.body.classList.remove('navbar-bottom-active');
+    } catch (e) {}
+  }, [navbarAtBottom]);
+
+  useEffect(() => {
+    try {
+      if (contentAtBottom) document.body.classList.add('content-bottom-active');
+      else document.body.classList.remove('content-bottom-active');
+    } catch (e) {}
+  }, [contentAtBottom]);
 
   // Firestore sync for admin
   useEffect(() => {
@@ -454,20 +473,42 @@ export default function SistemPemarkahan() {
             <p className="text-white/90 text-sm">Pertandingan Pakaian Patriotik</p>
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          {/* Cloud Status Indicator */}
-          <CloudStatus />
-          
-          <MalaysianFlag />
-          {!peranan && !showAdminLogin && (
-            <button onClick={bukaPanelAdmin} className="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg">
-              Panel Admin
-            </button>
-          )}
-          {(peranan || showAdminLogin) && (
-            <button onClick={kembaliKeNama} className="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg">
-              Kembali
-            </button>
+        <div className="flex items-center gap-2 relative">
+          <button
+            onClick={() => setMenuOpen(s => !s)}
+            className="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg text-sm flex items-center gap-2"
+            aria-haspopup="true"
+            aria-expanded={menuOpen}
+          >
+            Menu
+          </button>
+
+          {menuOpen && (
+            <div className="absolute right-0 top-full w-48 bg-white text-gray-800 rounded shadow-lg z-50" style={{ marginTop: '8px' }}>
+              <div className="p-2 border-b font-semibold">Menu</div>
+              <div className="p-2 space-y-1">
+                {/* Actionable buttons: clearly styled */}
+                <button onClick={() => { bukaPanelAdmin(); setMenuOpen(false); }} className="w-full text-left px-2 py-2 rounded hover:bg-gray-100 flex items-center gap-2">
+                  <Lock size={16} /> <span>Panel Admin</span>
+                </button>
+
+                {(peranan || showAdminLogin) && (
+                  <button onClick={() => { kembaliKeNama(); setMenuOpen(false); }} className="w-full text-left px-2 py-2 rounded hover:bg-gray-100 flex items-center gap-2">
+                    <ChevronLeft size={16} /> <span>Kembali</span>
+                  </button>
+                )}
+
+                <div className="border-t pt-2">
+                  {/* Cloud status: non-actionable, visually distinct */}
+                  <div className="flex items-center justify-between px-2 py-2 text-sm text-gray-700">
+                    <div className="flex items-center gap-2"><Cloud size={16} className={firebaseOnline ? 'text-green-500' : 'text-red-500'} /> <span>{firebaseOnline ? 'Online (Firebase)' : 'Offline (Firebase)'}</span></div>
+                    <div className="text-xs">{firebaseOnline ? <span className="text-green-500">●</span> : <span className="text-red-500">●</span>}</div>
+                  </div>
+
+                  {/* flag removed as requested */}
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>
@@ -707,10 +748,10 @@ export default function SistemPemarkahan() {
   const currentScore = markah[juri] && markah[juri][pesertaSekarang.id] ? kiraJumlah(markah[juri][pesertaSekarang.id]) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50">
+    <div className={"min-h-screen bg-gradient-to-br from-red-50 via-white to-blue-50"}>
       <Navbar />
       
-      <div className="max-w-4xl mx-auto p-6">
+      <div className={`max-w-4xl mx-auto p-6 app-main ${contentAtBottom ? 'mobile-flip' : ''}`}>
         {/* Progress */}
         <div className="bg-white rounded-xl shadow-lg p-6 mb-6">
           <div className="flex justify-between items-center mb-4">
